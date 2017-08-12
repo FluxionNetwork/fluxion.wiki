@@ -11,4 +11,4 @@ Fluxion 2 and older <br>
 ```/tmp/FluxTemp```
 <br>
 <br>
-**Note:** The folder get erased after exit. If the debug mode is on the folder get not erased.
+**Note:** <br>The folder get erased after exit. If the debug mode is on the folder get not erased.
