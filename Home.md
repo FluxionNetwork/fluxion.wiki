@@ -3,3 +3,6 @@
 # Fluxion Wiki
 
 Welcome to the official fluxion wiki.
+
+## Contents
+1. [FAQ](https://github.com/FluxionNetwork/fluxion/wiki/FAQ)
