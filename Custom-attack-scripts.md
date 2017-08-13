@@ -31,4 +31,5 @@ The attack script (attack.sh in the bundle) is the primary script of the bundle.
 Additionally, good practice states custom attacks or any of its scripts <strong>must not modify fluxion globals, the fluxion executable, or any of its assets, directly or indirectly, in any way</strong>. The attack should only modify anything within its bundle, and within the fluxion workspace.
 
 ### Attack Script Optionals:
-* Once an attack has started, it may signal fluxion to stop the attack by sending it a SIGABRT signal.
+* Once an attack has started and is running in the background, it may signal fluxion to stop the attack by sending it a <strong>SIGABRT</strong> signal (kill -s SIGABRT fluxPIDHere)
+Note that fluxion's PID is always available via the $$ operator.
