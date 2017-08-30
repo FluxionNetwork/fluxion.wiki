@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/FluxionNetwork/fluxion/blob/master/logos/logo1.jpg?raw=true" /></p>
+<p align="center"><img src="https://github.com/FluxionNetwork/fluxion/raw/master/logos/logo.jpg?raw=true" /></p>
 
 # Fluxion Wiki
 
