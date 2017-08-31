@@ -36,3 +36,6 @@ Fluxion 2 and older <br>
 <br>
 <br>
 **Note:** <br>The folder get erased after exit. If the debug mode is on the folder get not erased.
+
+### Optimal CHIP
+It is recommended that you use network adapters that support Access Point mode. For the best purchase check out the chip at https://wikidevi.com/wiki/Wireless_adapters/Chipset_table
