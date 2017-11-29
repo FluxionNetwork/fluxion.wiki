@@ -1,6 +1,6 @@
 To have fluxion launch with special flags, run the flags before executing fluxion:
 ```
-FLUXIONDebug=1; ./fluxion.sh
+export FLUXIONDebug=1; ./fluxion.sh
 ```
 For a list of the flags available, see below.
 
