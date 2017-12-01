@@ -11,5 +11,7 @@ Welcome to the official fluxion wiki.
 4. The [Captive Portal Attack](https://github.com/FluxionNetwork/fluxion/wiki/Captive-Portal-Attack)
 5. [Downloading Portal Interfaces](https://github.com/FluxionNetwork/fluxion/wiki/Downloading-router-portals)
 6. [Custom Portal Interfaces](https://github.com/FluxionNetwork/fluxion/wiki/Prepping-protals-for-fluxion)
-<hr>
+
+***
+
 7. Developers: [Creating Attacks](https://github.com/FluxionNetwork/fluxion/wiki/Custom-attack-scripts)
