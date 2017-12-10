@@ -1,9 +1,20 @@
 ### About This Issue
-The access point service hangs when a problem occurs with the wireless interface preventing the start of the AP service chosen. Before checking if your wireless device supports master mode with the linux drivers, try running fluxion with the process killer flag to make sure it isn't a process interfering with the interface selected:
+The access point service hangs when a problem occurs with the wireless interface preventing the start of the AP service chosen. Before checking if your wireless device supports master mode with the linux drivers, try disabling any network managers that might be interfering with the networking interface you're trying to use. **Beware, the following commands will disconnect your device from any networks it's currently connected to (temporarily)**:
 ```
-export FLUXIONWIKillProcesses=1; ./fluxion.sh
+# The following is the network manager for Kali, and other Debian derivatives.
+# After you're done with fluxion, start the service by replacing stop with start.
+systemctl stop network-manager.service
+
+# The following is the network manager for used for Raspbian, and similar platforms.
+# After you're done with fluxion, start the service by replacing stop with start.
+systemctl stop wpa_supplicant.service
 ```
-If you continue to have the issue after the step above, continue reading.
+Try running fluxion after disabling the network manager for your system.
+
+
+If you continue to have the same issue after following the instructions above, you must verify your wireless device supports both, master mode, and virtual interfaces.
+
+** Notice, fluxion supports using two wireless devices simultaneously.** This means you can avoid virtual interfaces by using a secondary wireless interface. If you take this route, make sure the interface you select for the scanner supports injection, and the second interface you choose (once you launch the `Captive Portal` attack) supports master mode.
 
 ### Verifying Master Mode
 To verify your driver supports master mode with hostpad, try the following.<br>
@@ -38,7 +49,7 @@ Save it as hostapd.conf, then try starting hostapd with it:
 ```
 hostapd hostapd.conf
 ```
-You should get a screen saying:
+You should get the following output on your terminal:
 ```
 Configuration file: hostapd.conf
 Using interface wlanX with hwaddr XX:XX:XX:XX:XX:XX and ssid "TestAP"
@@ -46,7 +57,7 @@ wlanX: interface state UNINITIALIZED->ENABLED
 wlanX: AP-ENABLED
 ```
 If this looks fine, check with another device (like a phone/tablet) if a new AP is available.<br>
-The AP will not have any routes, but it should spawn and you should see it available.<br>
+The AP will not have any routes. That means **any attempts to connect to it will fail**. However, it should spawn and you should see it available on the other device.<br>
 <br>
 If all the steps succeeded and you're able to see a new wireless network, your driver supports master mode with hostapd.<br>
 To kill hostapd, simply do ctrl+c.
