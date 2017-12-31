@@ -1,5 +1,3 @@
-# Code Style Guide
-
 These are the code style guidelines that should be followed when contributing to fluxion.
 
 ## Indentation
