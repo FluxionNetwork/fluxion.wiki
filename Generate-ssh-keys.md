@@ -17,9 +17,13 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
 ```
 ## Add key to Github
-The easiest way to copy the contents of the public key to your clipboard is to use xclip, but you can also do it manually.
+The easiest way to copy the contents of the public key to your clipboard is to use xclip.
 ```
 xclip -sel clip < ~/.ssh/id_rsa.pub
+```
+To manually copy the contents to the clipboard, do the following.
+```
+gedit ~/.ssh/id_rsa.pub # Select everything, right-click, & copy.
 ```
 **After:**
 1. In the upper-right corner of any page, click your profile photo, then click Settings.
