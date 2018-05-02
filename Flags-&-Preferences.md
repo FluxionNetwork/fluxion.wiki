@@ -40,7 +40,7 @@ fluxion --debug --killer --attack="Captive Portal" --language=en -- --attack=wla
 The following is a list of the available command line parameters available:
 #### General parameters
 
-| Arguments  | Describtion |
+| Arguments  | Description |
 | - | - |
 | `-v` or `--version` | Prints script version & revision. |
 | `-h` or `--help` | Prints help information. |
@@ -51,25 +51,25 @@ The following is a list of the available command line parameters available:
 | `-m` or `--multiplexer` | Enables the usage of tmux, rather than xterm (**currently not implemented**). |
 | `-e` or `--essid` | Targets the specified ESSID (requires BSSID, & channel to be specified). |
 | `-b` or `--bssid` | Targets the specified BSSID (requires ESSID, & channel to be specified). |
-| `-c` or `--channel` | Targets the specified ESSID (requires BSSID, & ESSID to be specified). |
+| `-c` or `--channel` | Targets the specified channel (requires BSSID, & ESSID to be specified). |
 | `-l` or `--language` | Sets the language to be used for the command line interface. |
 | `-a` or `--attack` | Sets the target to be launched. |
 | `--ratio` | Sets the xterm windows' ratio. |
 
 #### Captive Portal Parameters
-| Arguments  | Describtion |
+| Arguments  | Description |
 | - | - |
 | `-a` or `--ap` | Sets the interface to be used for the access point. |
 | `-j` or `--jammer` | Sets the **wireless** interface to be used for jamming. |
 | `-s` or `--ssl` | Sets the SSL/TLS certificate (path) to be used for the captive portal interface. |
 | `-c` or `--connectivity` | Sets the whether or not to enable emulated connectivity. |
-| `-u` or `--ui` | Sets the captive portal interface to use on the rogue network. |
+| `-u` or `--ui` | Sets the captive portal user interface to use on the rogue network. |
 | `-h` or `--hash` | Sets the target handshake used to verify submitted keys. |
 
 #### Handshake Snooper Parameters
-| Arguments  | Describtion |
+| Arguments  | Description |
 | - | - |
-| `-v` or `--verifier` | Sets the interface to be used for the access point. |
+| `-v` or `--verifier` | Sets the hash verifier to use be used for checking handshakes. |
 | `-i` or `--interval` | Sets the monitoring time before checking for caught handshakes. |
 | `-j` or `--jammer` | Sets the **wireless** interface to be used for jamming. |
 | `-a` or `--asynchronous` | Sets whether monitoring and handshake checking should occur simultaneously. |
