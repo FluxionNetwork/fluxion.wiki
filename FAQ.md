@@ -71,4 +71,4 @@ You can find every saved handshake in: <br>
 ```fluxion/attacks/Handshake Snooper/handshakes```
 
 ### Which wireless card should I buy?<h4 id="cardBuy" />
-It's required you use network adapters supporting master (access point) mode. If you don't currently own an adapter, we suggest you make an educated purchase by looking into [devices and their chipsets here](https://wikidevi.com/wiki/Wireless_adapters/Chipset_table).
+It's required you use network adapters supporting master (access point) mode. If you don't currently own an adapter, we suggest you make an educated purchase by looking into [devices and their chipsets here](https://wikidevi.wi-cat.ru/Wireless_adapters/Chipset_table).
