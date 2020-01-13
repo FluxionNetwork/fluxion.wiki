@@ -1,5 +1,5 @@
-### I'm using fluxion 0.x, 1.x, 2.x, 3.x and something doesn't work
-Please update your software. There is already a version > 4.0  
+### I'm using fluxion 0.x, 1.x, 2.x, 3.x, 4.x, 5.x and something doesn't work
+Please update your software. There is already a version > 6.0  
 This is a unpaid spare time project and we can't afford to support every legacy version. If it's a major security concern, feel free to let us know. If something is just broken or inconvenient in an old version, we don't care.
 
 ### Clients are not automatically connected to the fake access point
