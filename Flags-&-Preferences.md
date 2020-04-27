@@ -65,6 +65,7 @@ The following is a list of the available command line parameters available:
 | `-c` or `--connectivity` | Sets the whether or not to enable emulated connectivity. |
 | `-u` or `--ui` | Sets the captive portal user interface to use on the rogue network. |
 | `-h` or `--hash` | Sets the target handshake used to verify submitted keys. |
+| `-n` or `--network-manager` | Sets the flag to prevent disabling the network manager service. |
 
 #### Handshake Snooper Parameters
 | Arguments  | Description |
