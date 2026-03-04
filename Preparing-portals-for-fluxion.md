@@ -13,7 +13,7 @@ Fluxion supports two types of portal HTML pages, static pages (with redirection)
 ### Dynamic portal page requirements:
 * index.html - This page is displayed for all cases.
 * index.html <strong>must send a post request to "update.php"</strong>
-* The page must show a sensible message depending on update.php's response ("authenticated" - correct, "" - incorrect).
+* The page must show a sensible message depending on update.php's response (`true` - correct, `false` - incorrect).
 <br>
 
 ## About Verifier Script
@@ -29,7 +29,7 @@ The verifier scripts, check.php and update.php, expect a <strong>post request wi
 
 On static portals, once the password's been tested, the script will redirect the user to either error.html, when the password is incorrect, or to final.html, if the password is correct.
 <br>
-On dynamic portals, once the password's been tested, the script will return either "authenticated" when the password is correct, or an empty response ("") when the password is incorrect.
+On dynamic portals, once the password's been tested, the script will return a JSON boolean: `true` when the password is correct, or `false` when the password is incorrect.
 
 ## About Portal Preprocessing
 All portal pages are preprocessed, meaning variables from the script may be inserted into the pages before the attack.

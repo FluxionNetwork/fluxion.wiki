@@ -10,7 +10,7 @@ Welcome to the official fluxion wiki.
 3. The [Handshake Snooper Attack](https://github.com/FluxionNetwork/fluxion/wiki/Handshake-Snooper-Attack)
 4. The [Captive Portal Attack](https://github.com/FluxionNetwork/fluxion/wiki/Captive-Portal-Attack)
 5. [Downloading Portal Interfaces](https://github.com/FluxionNetwork/fluxion/wiki/Downloading-router-portals)
-6. [Custom Portal Interfaces](https://github.com/FluxionNetwork/fluxion/wiki/Prepping-protals-for-fluxion)
+6. [Custom Portal Interfaces](https://github.com/FluxionNetwork/fluxion/wiki/Preparing-portals-for-fluxion)
 
 ***
 

