@@ -1,54 +1,181 @@
-The `Captive Portal` attack attempts to retrieve the target access point’s WPA/WPA2 key by means of a rogue network with a border authentication captive portal. It is recommended this attack is done in close, to semi-close, proximity to the target access point. This is due to the fact the attack host (your machine) will be serving the captive portal, meaning, clients will need to have a decent Wi-Fi connection to your machine. 
+The `Captive Portal` attack attempts to retrieve the target access point's WPA/WPA2 key by means of a rogue network with a border authentication captive portal. It is recommended this attack is done in close, to semi-close, proximity to the target access point. This is due to the fact the attack host (your machine) will be serving the captive portal, meaning, clients will need to have a decent Wi-Fi connection to your machine.
 
-To successfully execute a `Captive Portal` attack with fluxion, the following steps must be completed.
+## Prerequisites
 
-* From the fluxion directory, execute fluxion, optionally passing parameters:
-```
+Before running the attack, you need:
+
+* **Two wireless interfaces** — one for jamming (monitor mode + injection), one for hosting the rogue AP (AP/master mode). If you assign both roles to the same interface, fluxion will create a virtual interface automatically.
+* **A handshake `.cap` file** for the target network — captured via the `Handshake Snooper` attack. The file is stored at `attacks/Handshake Snooper/handshakes/<SSID>-<BSSID>.cap` and auto-detected if present.
+* **Root privileges**.
+
+### Required tools
+
+fluxion checks for these at startup:
+
+| Tool | Purpose |
+|------|---------|
+| `hostapd` | Recommended AP service |
+| `dhcpd` | DHCP server (assigns IPs to clients) |
+| `lighttpd` + `php-cgi` | Web server & PHP for the portal |
+| `dnsspoof` | DNS spoofing (redirects all domains to the portal) |
+| `mdk4` or `aireplay-ng` | Deauthentication on 2.4 GHz |
+| `python3` + `scapy` + `pyric` | Deauthentication on 5 GHz (`deauth-ng.py`) |
+| `openssl` | SSL/TLS certificate generation |
+| `cowpatty` / `pyrit` / `aircrack-ng` | Password verification (at least one required) |
+
+---
+
+## Running the Attack
+
+From the fluxion directory, execute fluxion:
+
+```bash
 ./fluxion.sh
 ```
-or with parameters:
-```
-# Kills any processes utilizing wireless interfaces selected.
-# NOTICE: For a complete list of parameters, read the Flags & Preferences section.
+
+Or with optional flags:
+
+```bash
+# Kill any processes using selected wireless interfaces before starting
 ./fluxion.sh -k
 
-# Or using legacy flags like below.
-export FLUXIONWIKillProcesses=1; ./fluxion.sh
+# For a full list of flags, see the Flags & Preferences page
 ```
-1. Select an attack on the target network, in this case, we’ll use the `Captive Portal` attack.
-* The `Captive Portal` attack requires the handshake `.cap` file from the target access point. This file may be given to fluxion manually (by inputting the path when prompted), or automatically by running and retrieving it with the `Handshake Snooper` attack at which point fluxion will auto-detect the handshake file and will not ask for it again.
-* **If you do not have the `.cap` file, you must first complete the `Handshake Snooper` attack.** Once you've got the handshake file, you may use the `Captive Portal` attack.
 
-2. Select a target network; if one was previously selected, you'll have the option to continue with it.
-* You must select a network interface which **supports monitor mode**.
-* Optionally, you'll have the chance to select an interface for target-tracking.
-* The **target-tracking** interface must be an **independent interface** due to the fact it requires channel hopping, which will cause issues for interfaces which require a fixed-channel.
+Select `Captive Portal` from the attack menu and follow the steps below.
 
-3. Select a wireless network interface for jamming to deauthenticate target clients.
-* The wireless interface selected **must support injection**.
+---
 
-4. Select a network interface which will be used to serve the captive portal.
-* If the selected network interface is a wireless interface, you'll be prompted to select an access point service (recommendations are there for a reason). We recommend avoiding `airbase-ng`, since it is essentially a “hack”, using packet injection and monitor mode to mimic master mode.
-* If the selected network interface is an ethernet interface, you must connect, configure, and manage a wireless access point manually with the configuration displayed on fluxion at attack launch time. You'll be responsible for starting, stopping, and changing the channels of the access point when the attack begins, stops, or when the target changes channels, respectively.
+## Step-by-Step Setup
 
-5. Set the path to the verification hash/handshake file; if a corresponding hash was previously caught with the `Handshake Snooper` attack, you'll have the option to continue with it.
-* Once the path has been chosen, the authenticity of the hash must be checked with a verifier (recommendations are there for a reason).
+### 1. Select target network
 
-6. Select an SSL/TLS certificate source for the captive portal, otherwise, choose to disable SSL.
-* SSL/TLS is a method of encryption used to establish a secure connection between two points. In this case, the two points are the captive portal’s web server, and the target client.
-* If you've got a personal certificate, you must save it at `fluxion/attacks/Captive Portal/certificate/server.pem` and the attack will automatically detect it and auto-select it. 
-* If you don't have a personal certificate, you may select to automatically generate one. **The downside is that the certificate, having been created by a random individual, will not be trusted by any device, which will likely trigger warnings for clients attempting a secure connection to the captive portal.**
-* If you would rather not bother with SSL/TLS, you can choose to disable it. Once disabled, the captive portal’s web server will only accept unencrypted connections, which exposes the information clients send to fluxion. This can be particularly unsafe if someone’s spying on network traffic. **This might also trigger warnings for some clients, since the browser will need to send forms over an unencrypted connection.**
+* Select a wireless interface supporting **monitor mode** to scan for targets.
+* Optionally, select an independent interface for **target tracking** (channel hopping). This must be a separate interface since channel hopping conflicts with a fixed-channel AP.
 
-7. Select whether the captive portal web server should attempt emulating an internet connection. 
-* **This option only affects iOS clients, and some Android clients.**
-* This could be useful for people that don’t want to make the captive portal obvious. The clients will connect, but will be fooled into believing internet access is available. This will cause all iOS clients, and some Android clients to not show the captive portal immediately upon connecting to the rogue network, however, the captive portal will still show up once the clients try accessing any web site.
-* **Warning: This could cause clients to hang while trying to load sites, including iOS clients.** The issue occurs when this option is selected, and SSL/TLS is disabled. The cause is clients attempting to access an SSL/TLS capable site, such as google.com, but hanging while waiting for a connection from the captive portal’s web server. The hanging is caused by the clients believing there’s internet access, but no responses received for SSL/TLS enabled sites.
+### 2. Select jammer interface
 
-8. Select a user interface for the captive portal.
-* By default, fluxion comes with the generic interfaces only. If cloned properly, all the interfaces, including some manufacturer specific, and some custom ones are included. These extra interfaces can be downloaded separately from [the sites' repository](https://github.com/FluxionNetwork/sites).
-* Select an interface suitable to the manufacturer of the device (scroll up if you don't see the manufacturer).
+* This interface must support **packet injection**.
+* fluxion uses `mdk4` (default, 2.4 GHz), `aireplay-ng`, or `deauth-ng.py` (5 GHz via scapy) to deauthenticate clients from the real AP.
 
-After selecting a suitable interface, the attack will start. The rogue network will be created and the captive portal will be accessible through it. Note, **fluxion can only find the WPA/WPA2 key if the clients enter the corresponding password.** If a client enters an invalid/wrong password, the captive portal will notify the client of the invalid password and will give the option to enter a new password.
+### 3. Select AP service
 
-Once a corresponding password has been given and Fluxion detects it, the rogue network will be killed, the deauthenticator will stop jamming the target access point, and the clients will be allowed to reconnect to the original access point.
+* **`hostapd`** (recommended) — uses the driver's native AP mode. Required for DFS channels (52–64, 100–144).
+* **`airbase-ng`** — uses monitor mode + packet injection to emulate an AP; less reliable and generally not recommended.
+* If using an **ethernet interface** for the AP, you must configure and manage the wireless AP hardware manually using the settings displayed at attack launch.
+
+### 4. Select handshake file & verifier
+
+* If a matching handshake was previously captured with `Handshake Snooper`, fluxion will detect it automatically.
+* Choose a **verification method**:
+  * **cowpatty** — recommended; fastest and most reliable for single-password checks.
+  * **pyrit** — GPU-accelerated alternative.
+  * **aircrack-ng** — fallback; less reliable.
+
+### 5. Configure SSL/TLS
+
+* **Disabled** — HTTP only (port 80). Fastest option; note that some browsers warn users about submitting passwords over an unencrypted connection.
+* **Auto-generate** — fluxion creates a self-signed RSA-2048 certificate valid for 365 days (CN: `captive.gateway.lan`). Browsers will show an untrusted-certificate warning.
+* **User-supplied** — place your PEM-format certificate (cert + key combined) at `attacks/Captive Portal/certificate/server.pem`; fluxion will detect and use it automatically.
+
+When SSL is enabled, lighttpd serves the portal on both port 80 and port 443. All traffic is redirected to the portal via iptables DNAT rules.
+
+### 6. Select connectivity mode
+
+Controls how connected clients perceive internet availability:
+
+* **Disconnected** (recommended) — all DNS queries resolve to `192.169.254.1` (the rogue gateway) and all HTTP/HTTPS traffic is redirected to the portal. Clients see "No Internet" but the portal is still accessible. Most reliable option.
+* **Emulated** — the web server mimics Apple's and Google's connectivity-check endpoints so iOS and Android clients believe internet is available. This suppresses the automatic "sign in to network" prompt on some devices — clients will see the portal only when they try to browse. **Warning:** if SSL is disabled while emulation is on, clients may hang waiting for HTTPS responses.
+
+### 7. Select captive portal UI
+
+* **Generic portal** — a clean, minimal interface with multilingual support (25 languages). Assets are bundled with fluxion.
+* **Brand-specific portals** — 50+ pre-built portals mimicking router manufacturers (Belkin, NETGEAR, TP-LINK, etc.), downloadable separately from the [sites repository](https://github.com/FluxionNetwork/sites).
+
+Select an interface appropriate to the target network's router brand.
+
+---
+
+## How the Attack Works
+
+Once launched, fluxion:
+
+1. Assigns gateway IP `192.169.254.1/24` to the AP interface.
+2. Starts `hostapd` to broadcast a rogue AP matching the target SSID on the same channel.
+3. Starts `dhcpd` to assign IPs in the range `192.169.254.100–254`.
+4. Starts `dnsspoof` to redirect all DNS queries to `192.169.254.1`.
+5. Configures `iptables` to DNAT ports 80 and 443 to the local web server.
+6. Starts `lighttpd` + `php-cgi` to serve the portal.
+7. Starts the deauth service to continuously kick clients off the real AP.
+
+Clients deauthenticated from the real AP see the rogue network (same SSID), connect, and are served the captive portal asking for the Wi-Fi password.
+
+### Credential verification
+
+1. Client submits password via the portal form (POST to `check.php`).
+2. `authenticator.php` writes the candidate password to a temp file and signals the authenticator.
+3. The authenticator runs the chosen verification tool against the captured handshake.
+4. On **success**: `check.php` redirects to `final.html`; fluxion stops the attack and logs the result. The deauth jammer stops and clients reconnect to the real AP.
+5. On **failure**: `check.php` redirects to `error.html` with an option to try again.
+
+All password attempts are logged to `$CaptivePortalPassLog/<SSID>-<BSSID>.log`. On success, the full result (SSID, BSSID, channel, password, client MAC/IP, time) is written to `$CaptivePortalNetLog/<SSID>-<BSSID>.log`.
+
+---
+
+## Contributing a Translated Generic Portal
+
+The generic portal generates its HTML from a `.lang` file. Adding a new language takes only two files — no HTML knowledge required.
+
+### 1. Create the language file
+
+Language files live at:
+
+```
+attacks/Captive Portal/generic/languages/
+```
+
+Copy `English.lang` as a starting point:
+
+```bash
+cp "attacks/Captive Portal/generic/languages/English.lang" \
+   "attacks/Captive Portal/generic/languages/YourLanguage.lang"
+```
+
+The file must define exactly these 10 keys:
+
+```bash
+DIALOG_WEB_INFO="Authentication required for Internet access."
+DIALOG_WEB_INPUT="WPA Key:"
+DIALOG_WEB_SUBMIT="Connect"
+DIALOG_WEB_ERROR="Error: The password entered is incorrect!"
+DIALOG_WEB_OK="Please wait while the password is verified."
+DIALOG_WEB_BACK="Back"
+DIALOG_WEB_ERROR_MSG="This field is required."
+DIALOG_WEB_LENGTH_MIN="The password must be more than {0} characters!"
+DIALOG_WEB_LENGTH_MAX="The password must be less than {0} characters!"
+DIALOG_WEB_DIR="ltr"
+```
+
+Translate all quoted strings into your language. For **right-to-left** languages (Arabic, Hebrew, etc.), set:
+
+```bash
+DIALOG_WEB_DIR="rtl"
+```
+
+This sets the `dir="rtl"` attribute on all relevant HTML elements automatically.
+
+**Important:** Keep all 10 keys present. Missing keys will cause the portal HTML to generate incorrectly.
+
+### 2. Test locally
+
+Run fluxion against a test AP, choose `Captive Portal`, and select `Generic Portal — YourLanguage` from the UI list. Verify:
+
+* All strings display correctly in the browser.
+* The form submits and verification works end-to-end.
+* RTL text (if applicable) renders and aligns correctly.
+
+### 3. Submit a pull request
+
+Contributions are welcome at the [fluxion repository](https://github.com/FluxionNetwork/fluxion). Open a PR adding your `.lang` file to `attacks/Captive Portal/generic/languages/`. No other files need to change for a generic portal translation.
+
+For custom brand portals, see the [Preparing Portals for Fluxion](Preparing-portals-for-fluxion) wiki page.
