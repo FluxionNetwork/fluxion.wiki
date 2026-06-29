@@ -18,8 +18,7 @@ fluxion checks for these at startup:
 | `dhcpd` | DHCP server (assigns IPs to clients) |
 | `lighttpd` + `php-cgi` | Web server & PHP for the portal |
 | `dnsspoof` | DNS spoofing (redirects all domains to the portal) |
-| `mdk4` or `aireplay-ng` | Deauthentication on 2.4 GHz |
-| `python3` + `scapy` + `pyric` | Deauthentication on 5 GHz (`deauth-ng.py`) |
+| `mdk4` or `aireplay-ng` | Deauthentication (all bands) |
 | `openssl` | SSL/TLS certificate generation |
 | `cowpatty` / `pyrit` / `aircrack-ng` | Password verification (at least one required) |
 
@@ -56,7 +55,7 @@ Select `Captive Portal` from the attack menu and follow the steps below.
 ### 2. Select jammer interface
 
 * This interface must support **packet injection**.
-* fluxion uses `mdk4` (default, 2.4 GHz), `aireplay-ng`, or `deauth-ng.py` (5 GHz via scapy) to deauthenticate clients from the real AP.
+* fluxion uses `mdk4` (default) or `aireplay-ng` to deauthenticate clients from the real AP.
 
 ### 3. Select AP service
 
